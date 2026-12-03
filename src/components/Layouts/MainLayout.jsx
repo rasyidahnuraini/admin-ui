@@ -46,12 +46,15 @@ function MainLayout(props) {
             </nav>
           </div>
           <div>
-            <div className="flex bg-special-bg3 text-white px-4 py-3 rounded-md">
-               <div className="mx-auto sm:mx-0">L</div>
-               <div className="ms-3 hidden sm:block">
-                <Icon.Logout/>
+            <div className="flex items-center bg-special-bg3 text-white px-4 py-3 rounded-md">
+              <div className="mx-auto sm:mx-0">
+                <Icon.Logout />
+              </div>
+              <div className="ms-3 hidden sm:block">
+                  Logout
                 </div>
               </div>
+
             <div className="border my-10 border-b-special-bg"></div>
             <div>						<div className="flex justify-between items-center">
               <div>Avatar</div>

@@ -1,17 +1,27 @@
-import React from "react";
-import Input from "./Input";
 
-function LabeledInput(props) {
-  const { label, id, ...rest } = props;
+import React from "react";
+
+function Input(props) {
+  const {
+    id,
+    icon = false,
+    backgroundColor = false,
+    border = "border-gray-03",
+    ...rest
+  } = props;
 
   return (
     <>
-      <label htmlFor={id} className="block text-sm mb-2">
-        {label}
-      </label>
-      <Input id={id} {...rest} />
+      <input
+        className={`py-3 pl-4 text-sm rounded-md w-full border text-gray-01 
+          ${border} focus:border-black focus:outline-none focus:ring-0 
+          ${backgroundColor || ""}
+        `}
+        id={id}
+        {...rest}
+      />
     </>
   );
 }
 
-export default LabeledInput;
+export default Input;
