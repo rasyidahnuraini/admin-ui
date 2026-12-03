@@ -7,7 +7,7 @@ import CardUpcomingBill from "../components/Fragments/CardUpcomingBill";
 import CardRecentTransaction from "../components/Fragments/CardRecentTransaction";
 import CardStatistic from "../components/Fragments/CardStatistic";
 import CardExpenseBreakdown from "../components/Fragments/CardExpenseBreakdown";
-import { transactions, bills, expensesBreakdowns } from '../data';
+import { transactions, bills, expensesBreakdowns, balances, goals, expensesStatistics } from '../data';
 
 function dashboard() {
   console.log(transactions);
@@ -19,12 +19,12 @@ function dashboard() {
 
           {/* Total Balance */}
           <div className="sm:col-span-4">
-            <CardBalance/>
+            <CardBalance data={balances}/>
           </div>
 
           {/* Goals */}
           <div className="sm:col-span-4">
-            <CardGoal/>
+            <CardGoal data={goals}/>
           </div>
 
           {/* Upcoming Bill */}
@@ -39,7 +39,7 @@ function dashboard() {
 
           {/* Statistics */}
           <div className="sm:col-span-8">
-            <CardStatistic/>
+            <CardStatistic data={expensesStatistics}/>
           </div>
 
           {/* Expenses Breakdown */}
