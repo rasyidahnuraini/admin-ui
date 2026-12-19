@@ -1,13 +1,11 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App.jsx";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App.jsx"
 import "./index.css";
-import { ThemeContextProvider } from "./context/themeContext.jsx";
-import Parent from "./latihan/Parent.jsx";
-import { CounterContextProvider } from "./context latihan/counterContext.jsx";
+import Form from "./latihan/Form.jsx";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <ThemeContextProvider>
-      <App />
-  </ThemeContextProvider>,
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <Form />
+  </StrictMode>,
 );
