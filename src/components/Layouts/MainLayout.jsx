@@ -6,6 +6,8 @@ import NotificationsIcon from "@mui/icons-material/Notifications";
 import Icon from "../Elements/Icon";
 import { NavLink } from "react-router-dom";
 import { ThemeContext } from "../../context/themeContext";
+import { AuthContext } from "../../context/authContext";
+import { logoutService } from "../../services/authService";
 
 function MainLayout(props) {
   const { children } = props;
@@ -29,6 +31,20 @@ function MainLayout(props) {
     { id: 6, name: "Goals", icon: <Icon.Goal />, link: "/goal" },
     { id: 7, name: "Settings", icon: <Icon.Setting />, link: "/setting" },
   ];
+
+  const { user, logout } = useContext(AuthContext);
+
+  	const handleLogout = async () => {
+    try {
+      await logoutService();
+      logout(); 
+    } catch (err) {
+      console.error(err);
+      if (err.status === 401) {
+        logout();
+      }
+    }
+  };
 
   return (
     <div className={`flex min-h-screen ${theme.name}`}>
@@ -80,7 +96,7 @@ function MainLayout(props) {
             </div>
           </div>
         <div>
-          <NavLink to="/login">
+          <div onClick={handleLogout} className="cursor-pointer">
           <div className="flex items-center bg-special-bg3 text-white px-3 lg:px-4 py-3 rounded-md">
             <div className="mx-auto lg:mx-0 shrink-0 text-primary">
               <Icon.Logout />
@@ -89,7 +105,7 @@ function MainLayout(props) {
               Logout
             </div>
           </div>
-          </NavLink>
+          </div>
 
           <div className="border my-6 lg:my-10 border-b-special-bg"></div>
 
@@ -99,7 +115,7 @@ function MainLayout(props) {
             </div>
 
             <div className="hidden lg:block text-white">
-              Username
+              <div>{user.name}</div>
               <br />
               View Profile
             </div>
@@ -116,7 +132,7 @@ function MainLayout(props) {
         <header className="border-b border-gray-05 px-4 sm:px-6 py-5 lg:py-7 flex justify-between items-center gap-3">
           <div className="flex items-center min-w-0">
             <div className="font-bold text-lg sm:text-2xl me-2 sm:me-6 whitespace-nowrap">
-              Username
+            {user.name}
             </div>
 
             <div className="text-gray-03 hidden sm:flex items-center whitespace-nowrap">

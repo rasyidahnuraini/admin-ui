@@ -1,11 +1,26 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import AuthLayout from '../components/Layouts/AuthLayout'
 import FormSignIn from '../components/Fragments/FormSignIn'
+import { loginService } from '../services/authService'
+import { AuthContextProvider } from "../context/authContext.jsx";
+import { AuthContext } from '../context/authContext.jsx';
 
 function signIn() {
+  const { login } = useContext(AuthContext);
+
+	const handleLogin = async (email, password) => {
+    try {
+      const { refreshToken } = await loginService(email, password);
+			
+			login(refreshToken); 
+    } catch (err) {
+      console.error(err.msg);
+    }
+  };
+
   return (
     <AuthLayout>
-        <FormSignIn />
+        <FormSignIn onSubmit={handleLogin} />
     </AuthLayout>
   )
 }
