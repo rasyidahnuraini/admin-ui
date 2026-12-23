@@ -1,12 +1,23 @@
-import React, { useContext } from 'react'
+import React, { useContext, useState } from 'react'
 import AuthLayout from '../components/Layouts/AuthLayout'
 import FormSignIn from '../components/Fragments/FormSignIn'
 import { loginService } from '../services/authService'
 import { AuthContextProvider } from "../context/authContext.jsx";
 import { AuthContext } from '../context/authContext.jsx';
+import AppSnackbar from '../components/Elements/AppSnackbar.jsx';
 
 function signIn() {
   const { login } = useContext(AuthContext);
+
+  	const [snackbar, setSnackbar] = useState({
+    open: false,
+    message: "",
+    severity: "success",
+  }); 
+  
+  const handleCloseSnackbar = () => {
+    setSnackbar((prev) => ({ ...prev, open: false }));
+  };
 
 	const handleLogin = async (email, password) => {
     try {
@@ -14,13 +25,19 @@ function signIn() {
 			
 			login(refreshToken); 
     } catch (err) {
-      console.error(err.msg);
+      setSnackbar({ open: true, message: err.msg, severity: "error" });
     }
   };
 
   return (
     <AuthLayout>
         <FormSignIn onSubmit={handleLogin} />
+        <AppSnackbar
+          open={snackbar.open}
+          message={snackbar.message}
+          severity={snackbar.severity}
+          onClose={handleCloseSnackbar}
+        />
     </AuthLayout>
   )
 }
