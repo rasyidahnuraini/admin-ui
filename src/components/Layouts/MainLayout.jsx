@@ -49,7 +49,7 @@ function MainLayout(props) {
   return (
     <div className={`flex min-h-screen ${theme.name}`}>
       {/* Sidebar */}
-      <aside className="bg-defaultBlack w-20 lg:w-64 shrink-0 text-special-bg2 flex flex-col justify-between px-3 lg:px-7 py-8 lg:py-12">
+      <nav className="bg-[#191919] sticky top-0 text-special-bg2 w-28 lg:w-72 2xl:w-96 min-h-screen px-7 py-12 flex flex-col justify-between">
         <div>
           <div className="mb-10 hidden lg:block">
             <Logo variant="secondary" />
@@ -125,7 +125,7 @@ function MainLayout(props) {
             </div>
           </div>
         </div>
-      </aside>
+      </nav>
 
       {/* Main Content */}
       <div className="bg-special-mainBg flex-1 min-w-0 flex flex-col">

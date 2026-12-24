@@ -43,7 +43,7 @@ function FormSignUp() {
               label="Password"
               id="password"
               type={showPassword ? "text" : "password"}
-              placeholder="••••••••••••"
+              placeholder="*************"
               name="password"
             />
 

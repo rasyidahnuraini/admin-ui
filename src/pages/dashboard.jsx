@@ -6,6 +6,7 @@ import CardUpcomingBill from "../components/Fragments/CardUpcomingBill";
 import CardRecentTransaction from "../components/Fragments/CardRecentTransaction";
 import CardStatistic from "../components/Fragments/CardStatistic";
 import CardExpenseBreakdown from "../components/Fragments/CardExpenseBreakdown";
+import AppSnackbar from "../components/Elements/AppSnackbar";
 
 import {
   transactions,
@@ -16,7 +17,6 @@ import {
 } from "../data";
 import { goalService } from "../services/dataService";
 import { AuthContext } from "../context/authContext";
-import AppSnackbar from "../components/Elements/AppSnackbar";
 
 function Dashboard() {
   const [goals, setGoals] = useState({});
@@ -35,7 +35,7 @@ function Dashboard() {
   const fetchGoals = async () => {
     try {
       const data = await goalService();
-      setGoals(data);
+      setGoals(data || {});
     } catch (err) {
       setSnackbar({
         open: true,
@@ -55,31 +55,29 @@ function Dashboard() {
   return (
     <MainLayout>
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-6">
-        
         <div className="min-w-0 md:col-span-1 xl:col-span-4">
           <CardBalance data={balances} />
         </div>
-        
+
         <div className="min-w-0 md:col-span-1 xl:col-span-4">
           <CardGoal data={goals} />
         </div>
-        
+
         <div className="min-w-0 md:col-span-2 xl:col-span-4">
           <CardUpcomingBill data={bills} />
         </div>
-        
+
         <div className="min-w-0 md:col-span-1 xl:col-span-4 xl:row-span-2">
           <CardRecentTransaction data={transactions} />
         </div>
-        
+
         <div className="min-w-0 md:col-span-1 xl:col-span-8">
           <CardStatistic data={expensesStatistics} />
         </div>
-        
+
         <div className="min-w-0 md:col-span-1 xl:col-span-8">
           <CardExpenseBreakdown data={expensesBreakdowns} />
         </div>
-      
       </div>
 
       <AppSnackbar

@@ -2,28 +2,30 @@ import React, { useContext, useState } from 'react'
 import AuthLayout from '../components/Layouts/AuthLayout'
 import FormSignIn from '../components/Fragments/FormSignIn'
 import { loginService } from '../services/authService'
-import { AuthContextProvider } from "../context/authContext.jsx";
-import { AuthContext } from '../context/authContext.jsx';
-import AppSnackbar from '../components/Elements/AppSnackbar.jsx';
+import { AuthContext } from '../context/authContext.jsx'
+import AppSnackbar from '../components/Elements/AppSnackbar.jsx'
 
-function signIn() {
+function SignIn() {
   const { login } = useContext(AuthContext);
 
-  	const [snackbar, setSnackbar] = useState({
+  const [snackbar, setSnackbar] = useState({
     open: false,
     message: "",
     severity: "success",
-  }); 
-  
+  });
+
   const handleCloseSnackbar = () => {
     setSnackbar((prev) => ({ ...prev, open: false }));
   };
 
-	const handleLogin = async (email, password) => {
+  const handleLogin = async (email, password) => {
     try {
       const { refreshToken } = await loginService(email, password);
-			
-			login(refreshToken); 
+
+      setSnackbar({ open: true, message: "Login succeeded", severity: "success" });
+      await new Promise((resolve) => setTimeout(resolve, 500));
+
+      login(refreshToken);
     } catch (err) {
       setSnackbar({ open: true, message: err.msg, severity: "error" });
     }
@@ -31,15 +33,16 @@ function signIn() {
 
   return (
     <AuthLayout>
-        <FormSignIn onSubmit={handleLogin} />
-        <AppSnackbar
-          open={snackbar.open}
-          message={snackbar.message}
-          severity={snackbar.severity}
-          onClose={handleCloseSnackbar}
-        />
+      <FormSignIn onSubmit={handleLogin} />
+      <AppSnackbar
+        open={snackbar.open}
+        message={snackbar.message}
+        severity={snackbar.severity}
+        onClose={handleCloseSnackbar}
+        anchorOrigin={{ vertical: "top", horizontal: "center" }}
+      />
     </AuthLayout>
   )
 }
 
-export default signIn
+export default SignIn
